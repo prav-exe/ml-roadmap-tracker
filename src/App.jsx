@@ -31,11 +31,11 @@ export default function App() {
       case 'resources':
         return <Resources isCompleted={p.isCompleted} markComplete={p.markComplete} markIncomplete={p.markIncomplete} />;
       case 'daily':
-        return <DailyPath progress={p.progress} completeDailyTask={p.completeDailyTask} />;
+        return <DailyPath progress={p.progress} completeDailyTask={p.completeDailyTask} isCompleted={p.isCompleted} markComplete={p.markComplete} markIncomplete={p.markIncomplete} />;
       case 'quiz':
         return <Quiz progress={p.progress} saveQuizScore={p.saveQuizScore} markComplete={p.markComplete} />;
       case 'projects':
-        return <Projects isCompleted={p.isCompleted} markComplete={p.markComplete} markIncomplete={p.markIncomplete} toggleProjectCheckItem={p.toggleProjectCheckItem} getProjectChecklist={p.getProjectChecklist} progress={p.progress} saveProjectUrl={p.saveProjectUrl} getNote={p.getNote} saveNote={p.saveNote} />;
+        return <Projects isCompleted={p.isCompleted} markComplete={p.markComplete} markIncomplete={p.markIncomplete} toggleProjectCheckItem={p.toggleProjectCheckItem} getProjectChecklist={p.getProjectChecklist} progress={p.progress} saveProjectUrl={p.saveProjectUrl} getNote={p.getNote} saveNote={p.saveNote} addCustomProject={p.addCustomProject} removeCustomProject={p.removeCustomProject} />;
       case 'notes':
         return <Notes getNote={p.getNote} saveNote={p.saveNote} />;
       case 'badges':

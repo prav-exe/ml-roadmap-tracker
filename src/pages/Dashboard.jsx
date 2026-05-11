@@ -4,11 +4,14 @@ import ProgressRing from '../components/ProgressRing';
 import ProgressBar from '../components/ProgressBar';
 import StatusPill from '../components/StatusPill';
 import Reveal from '../components/Reveal';
-import { STAGES, BADGES, DAILY_TASKS } from '../data/roadmap';
+import { STAGES, BADGES, DAILY_TASKS, getFoundationTracks, getProjectStage } from '../data/roadmap';
 
 export default function Dashboard({ progress, setActivePage, getStageProgress }) {
   const allItems = useMemo(() => STAGES.flatMap(s => [...s.topics.map(t => t.id), ...s.topics.flatMap(t => t.resources.map(r => r.id))]), []);
   const overall = Math.round((progress.completed.length / allItems.length) * 100);
+
+  const foundations = getFoundationTracks();
+  const projectStage = getProjectStage();
 
   const activeStage = useMemo(() => {
     for (const s of STAGES) {
@@ -38,7 +41,7 @@ export default function Dashboard({ progress, setActivePage, getStageProgress })
               Your ML Journey<span style={{ background: 'linear-gradient(135deg, var(--accent-1), var(--accent-2))', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' }}>.</span>
             </h1>
             <p className="text-[17px] max-w-[52ch]" style={{ color: 'var(--text-2)' }}>
-              Tracking <b style={{ color: 'var(--text)' }}>{progress.completed.length}</b> of <b style={{ color: 'var(--text)' }}>{allItems.length}</b> milestones across math, code, theory and shipped projects.
+              Tracking <b style={{ color: 'var(--text)' }}>{progress.completed.length}</b> of <b style={{ color: 'var(--text)' }}>{allItems.length}</b> milestones across three parallel tracks and shipped projects.
             </p>
             <div className="flex gap-3 mt-6">
               <button onClick={() => setActivePage('daily')} className="inline-flex items-center gap-2 px-[18px] py-[11px] rounded-xl text-sm font-medium text-white border transition-all hover:-translate-y-px"
@@ -115,7 +118,6 @@ export default function Dashboard({ progress, setActivePage, getStageProgress })
             borderColor: 'var(--border-soft)',
             boxShadow: 'var(--shadow-card)',
           }}>
-          {/* Glow border */}
           <div className="absolute inset-[-1px] rounded-[inherit] pointer-events-none"
             style={{
               padding: '1px',
@@ -188,52 +190,90 @@ export default function Dashboard({ progress, setActivePage, getStageProgress })
         </div>
       </Reveal>
 
-      {/* Stage Progress */}
+      {/* Parallel Track Progress */}
       <Reveal as="section">
         <div className="flex items-baseline justify-between mb-[18px]">
-          <h2 className="text-[22px] font-semibold tracking-tight">Stage progress</h2>
+          <h2 className="text-[22px] font-semibold tracking-tight">Foundation tracks</h2>
           <span style={{ color: 'var(--muted)' }}>{overall}% overall</span>
         </div>
-        <div className="flex flex-col gap-3.5">
-          {STAGES.map((s, i) => {
+
+        {/* Step 1: Foundation tracks side by side */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 mb-5">
+          {foundations.map((s, i) => {
             const sp = getStageProgress(s);
-            const accents = ['blue', 'mint', 'violet', 'amber'];
             const accentVar = accentColors[s.id];
             return (
-              <Reveal key={s.id} delay={i * 60} className="grid grid-cols-[64px_1fr] gap-5 p-[22px] rounded-[var(--radius-lg)] border transition-all hover:-translate-y-px hover:border-[var(--border)]"
+              <Reveal key={s.id} delay={i * 60} className="p-[22px] rounded-[var(--radius-lg)] border transition-all hover:-translate-y-px hover:border-[var(--border)]"
                 style={{
                   background: 'linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.012))',
                   borderColor: 'var(--border-soft)',
                 }}>
-                <div className="w-16 h-16 rounded-2xl grid place-items-center font-mono text-[28px] border"
-                  style={{
-                    color: accentVar,
-                    background: `color-mix(in oklch, ${accentVar} 10%, transparent)`,
-                    borderColor: `color-mix(in oklch, ${accentVar} 30%, transparent)`,
-                  }}>
-                  {glyphs[s.id]}
-                </div>
-                <div>
-                  <div className="flex items-start justify-between gap-6 mb-3.5">
-                    <div>
-                      <div className="text-lg font-semibold tracking-tight">{s.title}</div>
-                      <div className="text-xs" style={{ color: 'var(--muted)' }}>{s.description}</div>
-                    </div>
-                    <div className="text-right flex flex-col gap-0.5 items-end shrink-0">
-                      <span className="text-[28px] font-semibold tracking-tight" style={{
-                        fontFeatureSettings: "'tnum'",
-                        background: 'linear-gradient(180deg, var(--text), var(--muted))',
-                        WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent',
-                      }}>{sp.percent}%</span>
-                      <span className="text-xs" style={{ color: 'var(--muted)' }}>{sp.done}/{sp.total}</span>
-                    </div>
+                <div className="flex items-center gap-3 mb-3.5">
+                  <div className="w-12 h-12 rounded-2xl grid place-items-center font-mono text-xl border"
+                    style={{
+                      color: accentVar,
+                      background: `color-mix(in oklch, ${accentVar} 10%, transparent)`,
+                      borderColor: `color-mix(in oklch, ${accentVar} 30%, transparent)`,
+                    }}>
+                    {glyphs[s.id]}
                   </div>
-                  <ProgressBar value={sp.percent} />
+                  <div className="flex-1 min-w-0">
+                    <div className="text-[10px] font-mono uppercase tracking-widest" style={{ color: 'var(--muted)' }}>{s.subtitle}</div>
+                    <div className="text-base font-semibold tracking-tight truncate">{s.title}</div>
+                  </div>
+                </div>
+                <ProgressBar value={sp.percent} />
+                <div className="flex justify-between mt-2">
+                  <span className="text-[22px] font-semibold tracking-tight" style={{
+                    fontFeatureSettings: "'tnum'",
+                    background: 'linear-gradient(180deg, var(--text), var(--muted))',
+                    WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent',
+                  }}>{sp.percent}%</span>
+                  <span className="text-xs self-end" style={{ color: 'var(--muted)' }}>{sp.done}/{sp.total}</span>
                 </div>
               </Reveal>
             );
           })}
         </div>
+
+        {/* Step 2: Projects */}
+        {projectStage && (() => {
+          const sp = getStageProgress(projectStage);
+          return (
+            <Reveal delay={200} className="grid grid-cols-[64px_1fr] gap-5 p-[22px] rounded-[var(--radius-lg)] border transition-all hover:-translate-y-px hover:border-[var(--border)]"
+              style={{
+                background: 'linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.012))',
+                borderColor: 'var(--border-soft)',
+              }}>
+              <div className="w-16 h-16 rounded-2xl grid place-items-center font-mono text-[28px] border"
+                style={{
+                  color: 'var(--warn)',
+                  background: 'color-mix(in oklch, var(--warn) 10%, transparent)',
+                  borderColor: 'color-mix(in oklch, var(--warn) 30%, transparent)',
+                }}>
+                {glyphs.projects}
+              </div>
+              <div>
+                <div className="flex items-start justify-between gap-6 mb-3.5">
+                  <div>
+                    <div className="text-[10px] font-mono uppercase tracking-widest" style={{ color: 'var(--muted)' }}>Step 2</div>
+                    <div className="text-lg font-semibold tracking-tight">{projectStage.title}</div>
+                    <div className="text-xs" style={{ color: 'var(--muted)' }}>{projectStage.description}</div>
+                  </div>
+                  <div className="text-right flex flex-col gap-0.5 items-end shrink-0">
+                    <span className="text-[28px] font-semibold tracking-tight" style={{
+                      fontFeatureSettings: "'tnum'",
+                      background: 'linear-gradient(180deg, var(--text), var(--muted))',
+                      WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent',
+                    }}>{sp.percent}%</span>
+                    <span className="text-xs" style={{ color: 'var(--muted)' }}>{sp.done}/{sp.total}</span>
+                  </div>
+                </div>
+                <ProgressBar value={sp.percent} />
+              </div>
+            </Reveal>
+          );
+        })()}
       </Reveal>
     </div>
   );

@@ -1,11 +1,17 @@
+// ─── STEP 1: Learn the Foundations (3 parallel tracks) ───
+// ─── STEP 2: Start Building Projects ───
+
 export const STAGES = [
   {
     id: 'math',
+    step: 1,
+    parallel: true,
     title: 'Math Foundation',
+    subtitle: 'Track 1(a)',
     icon: 'Calculator',
     color: 'from-blue-500 to-indigo-600',
     colorLight: 'bg-blue-50 border-blue-200 text-blue-700',
-    description: 'Build the mathematical foundation for ML',
+    description: 'Build the mathematical intuition behind every ML algorithm',
     topics: [
       {
         id: 'math-linalg',
@@ -16,6 +22,7 @@ export const STAGES = [
             id: 'math-linalg-3b1b',
             title: '3Blue1Brown — Essence of Linear Algebra',
             type: 'YouTube',
+            tier: 'essential',
             difficulty: 'Beginner',
             time: '3 hours',
             url: 'https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab',
@@ -24,9 +31,19 @@ export const STAGES = [
             id: 'math-linalg-khan',
             title: 'Khan Academy — Linear Algebra',
             type: 'Course',
+            tier: 'recommended',
             difficulty: 'Beginner',
             time: '10 hours',
             url: 'https://www.khanacademy.org/math/linear-algebra',
+          },
+          {
+            id: 'math-linalg-mit',
+            title: 'MIT 18.06 — Linear Algebra (Gilbert Strang)',
+            type: 'Course',
+            tier: 'additional',
+            difficulty: 'Advanced',
+            time: '30 hours',
+            url: 'https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/',
           },
         ],
       },
@@ -39,36 +56,41 @@ export const STAGES = [
             id: 'math-calc-3b1b',
             title: '3Blue1Brown — Essence of Calculus',
             type: 'YouTube',
+            tier: 'essential',
             difficulty: 'Beginner',
             time: '3 hours',
             url: 'https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr',
+          },
+          {
+            id: 'math-calc-khan',
+            title: 'Khan Academy — Multivariable Calculus',
+            type: 'Course',
+            tier: 'recommended',
+            difficulty: 'Intermediate',
+            time: '15 hours',
+            url: 'https://www.khanacademy.org/math/multivariable-calculus',
           },
         ],
       },
       {
         id: 'math-prob',
-        title: 'Probability',
-        description: 'Probability distributions, Bayes theorem, conditional probability',
+        title: 'Probability & Statistics',
+        description: 'Distributions, Bayes theorem, hypothesis testing',
         resources: [
           {
             id: 'math-prob-statquest',
             title: 'StatQuest — Probability Fundamentals',
             type: 'YouTube',
+            tier: 'essential',
             difficulty: 'Beginner',
             time: '2 hours',
             url: 'https://www.youtube.com/playlist?list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9',
           },
-        ],
-      },
-      {
-        id: 'math-stats',
-        title: 'Statistics',
-        description: 'Distributions, hypothesis testing, regression basics',
-        resources: [
           {
             id: 'math-stats-statquest',
             title: 'StatQuest — Statistics Fundamentals',
             type: 'YouTube',
+            tier: 'essential',
             difficulty: 'Beginner',
             time: '4 hours',
             url: 'https://www.youtube.com/playlist?list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9',
@@ -77,6 +99,7 @@ export const STAGES = [
             id: 'math-stats-book',
             title: 'Mathematics for Machine Learning (Book)',
             type: 'Book',
+            tier: 'additional',
             difficulty: 'Intermediate',
             time: '20 hours',
             url: 'https://mml-book.github.io/',
@@ -114,27 +137,15 @@ export const STAGES = [
   },
   {
     id: 'coding',
+    step: 1,
+    parallel: true,
     title: 'ML Coding Toolkit',
+    subtitle: 'Track 1(b)',
     icon: 'Code',
     color: 'from-green-500 to-emerald-600',
     colorLight: 'bg-green-50 border-green-200 text-green-700',
-    description: 'Master the tools and libraries for ML development',
+    description: 'Master Python and the essential ML/data libraries',
     topics: [
-      {
-        id: 'coding-jupyter',
-        title: 'Jupyter Notebooks',
-        description: 'Interactive computing environment',
-        resources: [
-          {
-            id: 'coding-jupyter-intro',
-            title: 'Jupyter Notebook Tutorial for Beginners',
-            type: 'Docs',
-            difficulty: 'Beginner',
-            time: '1 hour',
-            url: 'https://jupyter.org/try',
-          },
-        ],
-      },
       {
         id: 'coding-python',
         title: 'Python Basics',
@@ -144,25 +155,44 @@ export const STAGES = [
             id: 'coding-python-fcc',
             title: 'freeCodeCamp — Python for Beginners',
             type: 'YouTube',
+            tier: 'essential',
             difficulty: 'Beginner',
             time: '4 hours',
             url: 'https://www.youtube.com/watch?v=rfscVS0vtbw',
           },
           {
+            id: 'coding-python-kaggle',
+            title: 'Kaggle — Learn Python',
+            type: 'Course',
+            tier: 'essential',
+            difficulty: 'Beginner',
+            time: '5 hours',
+            url: 'https://www.kaggle.com/learn/python',
+          },
+          {
             id: 'coding-python-codecademy',
             title: 'Codecademy — Learn Python',
             type: 'Course',
+            tier: 'recommended',
             difficulty: 'Beginner',
             time: '10 hours',
             url: 'https://www.codecademy.com/learn/learn-python-3',
           },
+        ],
+      },
+      {
+        id: 'coding-jupyter',
+        title: 'Jupyter Notebooks',
+        description: 'Interactive computing environment for ML experiments',
+        resources: [
           {
-            id: 'coding-python-kaggle',
-            title: 'Kaggle — Learn Python',
-            type: 'Course',
+            id: 'coding-jupyter-intro',
+            title: 'Jupyter Notebook Tutorial for Beginners',
+            type: 'Docs',
+            tier: 'essential',
             difficulty: 'Beginner',
-            time: '5 hours',
-            url: 'https://www.kaggle.com/learn/python',
+            time: '1 hour',
+            url: 'https://jupyter.org/try',
           },
         ],
       },
@@ -175,6 +205,7 @@ export const STAGES = [
             id: 'coding-pandas-kaggle',
             title: 'Kaggle — Learn Pandas',
             type: 'Course',
+            tier: 'essential',
             difficulty: 'Beginner',
             time: '4 hours',
             url: 'https://www.kaggle.com/learn/pandas',
@@ -183,6 +214,7 @@ export const STAGES = [
             id: 'coding-pandas-datacamp',
             title: 'DataCamp — Pandas Tutorial',
             type: 'Course',
+            tier: 'recommended',
             difficulty: 'Beginner',
             time: '4 hours',
             url: 'https://www.datacamp.com/tutorial/pandas',
@@ -198,6 +230,7 @@ export const STAGES = [
             id: 'coding-numpy-docs',
             title: 'NumPy Official Tutorial',
             type: 'Docs',
+            tier: 'essential',
             difficulty: 'Beginner',
             time: '3 hours',
             url: 'https://numpy.org/doc/stable/user/absolute_beginners.html',
@@ -206,13 +239,14 @@ export const STAGES = [
       },
       {
         id: 'coding-matplotlib',
-        title: 'Matplotlib',
-        description: 'Data visualization library',
+        title: 'Matplotlib & Visualization',
+        description: 'Data visualization and plotting',
         resources: [
           {
             id: 'coding-matplotlib-docs',
             title: 'Matplotlib Tutorials',
             type: 'Docs',
+            tier: 'essential',
             difficulty: 'Beginner',
             time: '3 hours',
             url: 'https://matplotlib.org/stable/tutorials/index.html',
@@ -228,6 +262,7 @@ export const STAGES = [
             id: 'coding-sklearn-kaggle',
             title: 'Kaggle — Intro to Machine Learning',
             type: 'Course',
+            tier: 'essential',
             difficulty: 'Beginner',
             time: '3 hours',
             url: 'https://www.kaggle.com/learn/intro-to-machine-learning',
@@ -243,6 +278,7 @@ export const STAGES = [
             id: 'coding-tf-docs',
             title: 'TensorFlow Official Tutorials',
             type: 'Docs',
+            tier: 'recommended',
             difficulty: 'Intermediate',
             time: '6 hours',
             url: 'https://www.tensorflow.org/tutorials',
@@ -258,6 +294,7 @@ export const STAGES = [
             id: 'coding-pytorch-docs',
             title: 'Official PyTorch Tutorials',
             type: 'Docs',
+            tier: 'recommended',
             difficulty: 'Intermediate',
             time: '6 hours',
             url: 'https://pytorch.org/tutorials/',
@@ -290,12 +327,31 @@ export const STAGES = [
   },
   {
     id: 'courses',
-    title: 'Core ML Courses',
+    step: 1,
+    parallel: true,
+    title: 'The Right Courses',
+    subtitle: 'Track 1(c)',
     icon: 'GraduationCap',
     color: 'from-purple-500 to-violet-600',
     colorLight: 'bg-purple-50 border-purple-200 text-purple-700',
-    description: 'Take structured courses to learn ML deeply',
+    description: 'Structured courses that teach ML concepts from the ground up',
     topics: [
+      {
+        id: 'courses-3b1b-nn',
+        title: '3Blue1Brown Neural Networks',
+        description: 'Visual explanation of neural networks',
+        resources: [
+          {
+            id: 'courses-3b1b-nn-yt',
+            title: '3Blue1Brown — Neural Networks',
+            type: 'YouTube',
+            tier: 'essential',
+            difficulty: 'Beginner',
+            time: '4 hours',
+            url: 'https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi',
+          },
+        ],
+      },
       {
         id: 'courses-fcc',
         title: 'freeCodeCamp ML Introduction',
@@ -305,6 +361,7 @@ export const STAGES = [
             id: 'courses-fcc-ml',
             title: 'freeCodeCamp — Machine Learning with Python',
             type: 'YouTube',
+            tier: 'essential',
             difficulty: 'Beginner',
             time: '10 hours',
             url: 'https://www.youtube.com/watch?v=i_LwzRVP7bg',
@@ -320,6 +377,7 @@ export const STAGES = [
             id: 'courses-andrew-coursera',
             title: 'Machine Learning Specialization (Coursera)',
             type: 'Course',
+            tier: 'essential',
             difficulty: 'Intermediate',
             time: '60 hours',
             url: 'https://www.coursera.org/specializations/machine-learning-introduction',
@@ -335,6 +393,7 @@ export const STAGES = [
             id: 'courses-cs229-yt',
             title: 'Stanford CS229 Lectures (YouTube)',
             type: 'YouTube',
+            tier: 'additional',
             difficulty: 'Advanced',
             time: '25 hours',
             url: 'https://www.youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU',
@@ -350,6 +409,7 @@ export const STAGES = [
             id: 'courses-fastai-course',
             title: 'Practical Deep Learning for Coders',
             type: 'Course',
+            tier: 'recommended',
             difficulty: 'Intermediate',
             time: '30 hours',
             url: 'https://course.fast.ai/',
@@ -365,24 +425,10 @@ export const STAGES = [
             id: 'courses-hf-nlp',
             title: 'Hugging Face NLP Course',
             type: 'Course',
+            tier: 'recommended',
             difficulty: 'Intermediate',
             time: '15 hours',
             url: 'https://huggingface.co/learn/nlp-course',
-          },
-        ],
-      },
-      {
-        id: 'courses-3b1b-nn',
-        title: '3Blue1Brown Neural Networks',
-        description: 'Visual explanation of neural networks',
-        resources: [
-          {
-            id: 'courses-3b1b-nn-yt',
-            title: '3Blue1Brown — Neural Networks',
-            type: 'YouTube',
-            difficulty: 'Beginner',
-            time: '4 hours',
-            url: 'https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi',
           },
         ],
       },
@@ -407,11 +453,14 @@ export const STAGES = [
   },
   {
     id: 'projects',
+    step: 2,
+    parallel: false,
     title: 'Build Projects',
+    subtitle: 'Step 2',
     icon: 'Rocket',
     color: 'from-orange-500 to-red-600',
     colorLight: 'bg-orange-50 border-orange-200 text-orange-700',
-    description: 'Apply your knowledge by building real ML projects',
+    description: 'Apply your knowledge by building real ML projects and publishing them',
     topics: [
       {
         id: 'proj-titanic',
@@ -422,6 +471,7 @@ export const STAGES = [
             id: 'proj-titanic-kaggle',
             title: 'Kaggle Titanic Competition',
             type: 'Project',
+            tier: 'essential',
             difficulty: 'Beginner',
             time: '5 hours',
             url: 'https://www.kaggle.com/c/titanic',
@@ -437,6 +487,7 @@ export const STAGES = [
             id: 'proj-housing-kaggle',
             title: 'Kaggle House Prices Competition',
             type: 'Project',
+            tier: 'essential',
             difficulty: 'Beginner',
             time: '8 hours',
             url: 'https://www.kaggle.com/c/house-prices-advanced-regression-techniques',
@@ -452,6 +503,7 @@ export const STAGES = [
             id: 'proj-recsys-tutorial',
             title: 'Building a Recommendation System',
             type: 'Practice',
+            tier: 'recommended',
             difficulty: 'Intermediate',
             time: '10 hours',
             url: 'https://www.kaggle.com/code/ibtesama/getting-started-with-a-movie-recommendation-system',
@@ -467,6 +519,7 @@ export const STAGES = [
             id: 'proj-imgclass-pytorch',
             title: 'PyTorch Image Classification Tutorial',
             type: 'Practice',
+            tier: 'recommended',
             difficulty: 'Intermediate',
             time: '8 hours',
             url: 'https://pytorch.org/tutorials/beginner/blitz/cifar10_tutorial.html',
@@ -482,6 +535,7 @@ export const STAGES = [
             id: 'proj-personal-guide',
             title: 'ML Project Ideas & Guide',
             type: 'Docs',
+            tier: 'essential',
             difficulty: 'Intermediate',
             time: '20 hours',
             url: 'https://github.com/ashishpatel26/500-AI-Machine-learning-Deep-learning-Computer-vision-NLP-Projects-with-code',
@@ -497,6 +551,7 @@ export const STAGES = [
             id: 'proj-portfolio-guide',
             title: 'How to Build a Data Science Portfolio',
             type: 'Docs',
+            tier: 'essential',
             difficulty: 'Beginner',
             time: '3 hours',
             url: 'https://www.dataquest.io/blog/build-a-data-science-portfolio/',
@@ -524,6 +579,16 @@ export const STAGES = [
   },
 ];
 
+// Helper: get foundation tracks only (Step 1)
+export function getFoundationTracks() {
+  return STAGES.filter(s => s.step === 1);
+}
+
+// Helper: get project stage (Step 2)
+export function getProjectStage() {
+  return STAGES.find(s => s.step === 2);
+}
+
 export const PROJECT_CHECKLIST = [
   'Understand problem',
   'Load dataset',
@@ -541,54 +606,91 @@ export const BADGES = [
   { id: 'kaggle-beginner', title: 'Kaggle Beginner', description: 'Complete first Kaggle project', icon: 'Trophy', condition: (completed) => completed.includes('proj-titanic') },
   { id: 'deep-learning', title: 'Deep Learning Explorer', description: 'Complete a deep learning course', icon: 'Sparkles', condition: (completed) => completed.includes('courses-fastai') || completed.includes('courses-3b1b-nn') },
   { id: 'portfolio-builder', title: 'ML Portfolio Builder', description: 'Complete GitHub portfolio', icon: 'FolderGit2', condition: (completed) => completed.includes('proj-portfolio') },
+  { id: 'parallel-pioneer', title: 'Parallel Pioneer', description: 'Complete at least one topic in each foundation track', icon: 'Target', condition: (completed) => {
+    const hasMath = completed.some(id => id.startsWith('math-'));
+    const hasCoding = completed.some(id => id.startsWith('coding-'));
+    const hasCourses = completed.some(id => id.startsWith('courses-'));
+    return hasMath && hasCoding && hasCourses;
+  }},
+  { id: 'foundation-complete', title: 'Foundation Complete', description: 'Finish all three foundation tracks', icon: 'Sparkle', condition: (completed) => {
+    const tracks = STAGES.filter(s => s.step === 1);
+    return tracks.every(track => {
+      return track.topics.every(t => completed.includes(t.id));
+    });
+  }},
 ];
 
+// Smart daily tasks — interleaved across all 3 parallel tracks
+// Essential resources first, then recommended, then additional, then projects
 export const DAILY_TASKS = [
-  { day: 1, task: 'Watch Essence of Linear Algebra videos 1-2', stageId: 'math', topicId: 'math-linalg' },
-  { day: 2, task: 'Watch Essence of Linear Algebra videos 3-5', stageId: 'math', topicId: 'math-linalg' },
-  { day: 3, task: 'Practice matrix multiplication exercises', stageId: 'math', topicId: 'math-linalg' },
-  { day: 4, task: 'Watch Essence of Calculus intro (videos 1-3)', stageId: 'math', topicId: 'math-calc' },
-  { day: 5, task: 'Watch Essence of Calculus videos 4-6', stageId: 'math', topicId: 'math-calc' },
-  { day: 6, task: 'Watch StatQuest Probability videos', stageId: 'math', topicId: 'math-prob' },
-  { day: 7, task: 'Watch StatQuest Statistics videos', stageId: 'math', topicId: 'math-stats' },
-  { day: 8, task: 'Take Math Foundation quiz', stageId: 'math', topicId: 'math-stats' },
-  { day: 9, task: 'Set up Jupyter Notebook environment', stageId: 'coding', topicId: 'coding-jupyter' },
-  { day: 10, task: 'Python basics — variables, loops, functions', stageId: 'coding', topicId: 'coding-python' },
-  { day: 11, task: 'Python basics — data structures, OOP', stageId: 'coding', topicId: 'coding-python' },
-  { day: 12, task: 'Pandas basics — DataFrames, indexing', stageId: 'coding', topicId: 'coding-pandas' },
-  { day: 13, task: 'Pandas practice — cleaning & transforming data', stageId: 'coding', topicId: 'coding-pandas' },
-  { day: 14, task: 'NumPy arrays & operations', stageId: 'coding', topicId: 'coding-numpy' },
-  { day: 15, task: 'Matplotlib — basic plots & visualization', stageId: 'coding', topicId: 'coding-matplotlib' },
-  { day: 16, task: 'Scikit-Learn — first ML model', stageId: 'coding', topicId: 'coding-sklearn' },
-  { day: 17, task: 'Take ML Coding Toolkit quiz', stageId: 'coding', topicId: 'coding-sklearn' },
-  { day: 18, task: 'Start freeCodeCamp ML course', stageId: 'courses', topicId: 'courses-fcc' },
-  { day: 19, task: 'Continue freeCodeCamp ML course', stageId: 'courses', topicId: 'courses-fcc' },
-  { day: 20, task: 'Start Andrew Ng ML Specialization Week 1', stageId: 'courses', topicId: 'courses-andrew' },
-  { day: 21, task: 'Andrew Ng — Linear Regression', stageId: 'courses', topicId: 'courses-andrew' },
-  { day: 22, task: 'Andrew Ng — Logistic Regression', stageId: 'courses', topicId: 'courses-andrew' },
-  { day: 23, task: 'Watch 3Blue1Brown Neural Networks series', stageId: 'courses', topicId: 'courses-3b1b-nn' },
-  { day: 24, task: 'Start fast.ai course — Lesson 1', stageId: 'courses', topicId: 'courses-fastai' },
-  { day: 25, task: 'fast.ai Lesson 2-3', stageId: 'courses', topicId: 'courses-fastai' },
-  { day: 26, task: 'Start Hugging Face NLP course', stageId: 'courses', topicId: 'courses-hf' },
-  { day: 27, task: 'Take Core ML Courses quiz', stageId: 'courses', topicId: 'courses-hf' },
-  { day: 28, task: 'Kaggle Titanic — explore data & EDA', stageId: 'projects', topicId: 'proj-titanic' },
-  { day: 29, task: 'Kaggle Titanic — train model & submit', stageId: 'projects', topicId: 'proj-titanic' },
-  { day: 30, task: 'Kaggle House Prices — start', stageId: 'projects', topicId: 'proj-housing' },
-  { day: 31, task: 'Kaggle House Prices — clean & model', stageId: 'projects', topicId: 'proj-housing' },
-  { day: 32, task: 'Build Recommendation System', stageId: 'projects', topicId: 'proj-recsys' },
-  { day: 33, task: 'Build Image Classifier', stageId: 'projects', topicId: 'proj-imgclass' },
-  { day: 34, task: 'Personal ML project — brainstorm & start', stageId: 'projects', topicId: 'proj-personal' },
-  { day: 35, task: 'Personal ML project — train & evaluate', stageId: 'projects', topicId: 'proj-personal' },
-  { day: 36, task: 'Publish all projects to GitHub', stageId: 'projects', topicId: 'proj-portfolio' },
-  { day: 37, task: 'Take Build Projects quiz & celebrate!', stageId: 'projects', topicId: 'proj-portfolio' },
+  // Week 1: Essential foundations from all 3 tracks
+  { day: 1, task: 'Watch 3B1B Essence of Linear Algebra (Part 1)', stageId: 'math', topicId: 'math-linalg', tier: 'essential' },
+  { day: 2, task: 'Set up Python + Jupyter environment', stageId: 'coding', topicId: 'coding-python', tier: 'essential' },
+  { day: 3, task: 'Watch 3B1B Neural Networks (Part 1)', stageId: 'courses', topicId: 'courses-3b1b-nn', tier: 'essential' },
+  { day: 4, task: 'Watch 3B1B Essence of Linear Algebra (Part 2)', stageId: 'math', topicId: 'math-linalg', tier: 'essential' },
+  { day: 5, task: 'Python basics — variables, loops, functions', stageId: 'coding', topicId: 'coding-python', tier: 'essential' },
+  { day: 6, task: 'Watch 3B1B Essence of Calculus (Part 1)', stageId: 'math', topicId: 'math-calc', tier: 'essential' },
+  { day: 7, task: 'freeCodeCamp ML course — start', stageId: 'courses', topicId: 'courses-fcc', tier: 'essential' },
+
+  // Week 2: Continue essentials across tracks
+  { day: 8, task: 'Watch 3B1B Essence of Calculus (Part 2)', stageId: 'math', topicId: 'math-calc', tier: 'essential' },
+  { day: 9, task: 'Kaggle Learn Python — practice exercises', stageId: 'coding', topicId: 'coding-python', tier: 'essential' },
+  { day: 10, task: 'Watch StatQuest Probability videos', stageId: 'math', topicId: 'math-prob', tier: 'essential' },
+  { day: 11, task: 'Jupyter Notebook tutorial — run your first notebook', stageId: 'coding', topicId: 'coding-jupyter', tier: 'essential' },
+  { day: 12, task: 'freeCodeCamp ML course — continue', stageId: 'courses', topicId: 'courses-fcc', tier: 'essential' },
+  { day: 13, task: 'Watch StatQuest Statistics videos', stageId: 'math', topicId: 'math-prob', tier: 'essential' },
+  { day: 14, task: 'Kaggle Learn Pandas — DataFrames & indexing', stageId: 'coding', topicId: 'coding-pandas', tier: 'essential' },
+
+  // Week 3: Essential tools + courses
+  { day: 15, task: 'NumPy official tutorial — arrays & operations', stageId: 'coding', topicId: 'coding-numpy', tier: 'essential' },
+  { day: 16, task: 'Andrew Ng ML Specialization — Week 1', stageId: 'courses', topicId: 'courses-andrew', tier: 'essential' },
+  { day: 17, task: 'Matplotlib — basic plots & visualization', stageId: 'coding', topicId: 'coding-matplotlib', tier: 'essential' },
+  { day: 18, task: 'Andrew Ng — Linear Regression', stageId: 'courses', topicId: 'courses-andrew', tier: 'essential' },
+  { day: 19, task: 'Kaggle Intro to Machine Learning (Scikit-Learn)', stageId: 'coding', topicId: 'coding-sklearn', tier: 'essential' },
+  { day: 20, task: 'Andrew Ng — Logistic Regression & Neural Nets', stageId: 'courses', topicId: 'courses-andrew', tier: 'essential' },
+  { day: 21, task: 'Take Math Foundation quiz', stageId: 'math', topicId: 'math-prob', tier: 'essential' },
+
+  // Week 4: Recommended resources
+  { day: 22, task: 'Khan Academy Linear Algebra — deep dive', stageId: 'math', topicId: 'math-linalg', tier: 'recommended' },
+  { day: 23, task: 'Codecademy Learn Python — OOP & data structures', stageId: 'coding', topicId: 'coding-python', tier: 'recommended' },
+  { day: 24, task: 'fast.ai Practical DL — Lesson 1', stageId: 'courses', topicId: 'courses-fastai', tier: 'recommended' },
+  { day: 25, task: 'Khan Academy Multivariable Calculus', stageId: 'math', topicId: 'math-calc', tier: 'recommended' },
+  { day: 26, task: 'TensorFlow tutorials — first deep learning model', stageId: 'coding', topicId: 'coding-tensorflow', tier: 'recommended' },
+  { day: 27, task: 'fast.ai Practical DL — Lessons 2-3', stageId: 'courses', topicId: 'courses-fastai', tier: 'recommended' },
+  { day: 28, task: 'PyTorch tutorials — tensors & autograd', stageId: 'coding', topicId: 'coding-pytorch', tier: 'recommended' },
+
+  // Week 5: Recommended + start projects
+  { day: 29, task: 'Hugging Face NLP Course — start', stageId: 'courses', topicId: 'courses-hf', tier: 'recommended' },
+  { day: 30, task: 'DataCamp Pandas Tutorial — advanced transformations', stageId: 'coding', topicId: 'coding-pandas', tier: 'recommended' },
+  { day: 31, task: 'Kaggle Titanic — explore data & EDA', stageId: 'projects', topicId: 'proj-titanic', tier: 'essential' },
+  { day: 32, task: 'Kaggle Titanic — train model & submit', stageId: 'projects', topicId: 'proj-titanic', tier: 'essential' },
+  { day: 33, task: 'Kaggle House Prices — start', stageId: 'projects', topicId: 'proj-housing', tier: 'essential' },
+  { day: 34, task: 'Kaggle House Prices — feature engineering & model', stageId: 'projects', topicId: 'proj-housing', tier: 'essential' },
+  { day: 35, task: 'Build Recommendation System', stageId: 'projects', topicId: 'proj-recsys', tier: 'recommended' },
+
+  // Week 6: Projects
+  { day: 36, task: 'Build Image Classifier with PyTorch', stageId: 'projects', topicId: 'proj-imgclass', tier: 'recommended' },
+  { day: 37, task: 'Personal ML project — brainstorm & start', stageId: 'projects', topicId: 'proj-personal', tier: 'essential' },
+  { day: 38, task: 'Personal ML project — train & evaluate', stageId: 'projects', topicId: 'proj-personal', tier: 'essential' },
+  { day: 39, task: 'Publish all projects to GitHub with READMEs', stageId: 'projects', topicId: 'proj-portfolio', tier: 'essential' },
+  { day: 40, task: 'Take all quizzes & celebrate your journey!', stageId: 'projects', topicId: 'proj-portfolio', tier: 'essential' },
 ];
+
+export const TOTAL_DAYS = DAILY_TASKS.length;
 
 export function getAllResources() {
   const resources = [];
   for (const stage of STAGES) {
     for (const topic of stage.topics) {
       for (const r of topic.resources) {
-        resources.push({ ...r, stageId: stage.id, stageTitle: stage.title, topicId: topic.id, topicTitle: topic.title });
+        resources.push({
+          ...r,
+          stageId: stage.id,
+          stageTitle: stage.title,
+          topicId: topic.id,
+          topicTitle: topic.title,
+          step: stage.step,
+        });
       }
     }
   }

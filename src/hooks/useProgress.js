@@ -13,6 +13,7 @@ const defaultProgress = {
   projectUrls: {},
   dailyTaskDay: 1,
   dailyCompleted: [],
+  customProjects: [],
 };
 
 function loadProgress() {
@@ -143,6 +144,37 @@ export function useProgress() {
     });
   }, []);
 
+  // Custom projects CRUD
+  const addCustomProject = useCallback((project) => {
+    setProgress(prev => ({
+      ...prev,
+      customProjects: [...prev.customProjects, {
+        id: `custom-${Date.now()}`,
+        title: project.title,
+        description: project.description || '',
+        createdAt: new Date().toISOString(),
+      }],
+    }));
+  }, []);
+
+  const removeCustomProject = useCallback((projectId) => {
+    setProgress(prev => ({
+      ...prev,
+      customProjects: prev.customProjects.filter(p => p.id !== projectId),
+      projectChecklist: { ...prev.projectChecklist, [projectId]: undefined },
+      projectUrls: { ...prev.projectUrls, [projectId]: undefined },
+    }));
+  }, []);
+
+  const updateCustomProject = useCallback((projectId, updates) => {
+    setProgress(prev => ({
+      ...prev,
+      customProjects: prev.customProjects.map(p =>
+        p.id === projectId ? { ...p, ...updates } : p
+      ),
+    }));
+  }, []);
+
   const exportProgress = useCallback(() => {
     const data = JSON.stringify(progress, null, 2);
     const blob = new Blob([data], { type: 'application/json' });
@@ -182,14 +214,6 @@ export function useProgress() {
     return { total, done, percent: total > 0 ? Math.round((done / total) * 100) : 0 };
   }, [progress.completed]);
 
-  const getOverallProgress = useCallback(() => {
-    let total = 0;
-    let done = 0;
-    // We import STAGES inside the callback to avoid circular deps at module level
-    // Instead, we count from completed array
-    return { total: Math.max(progress.completed.length, 1), done: progress.completed.length };
-  }, [progress.completed]);
-
   return {
     progress,
     markComplete,
@@ -202,6 +226,9 @@ export function useProgress() {
     getProjectChecklist,
     saveProjectUrl,
     completeDailyTask,
+    addCustomProject,
+    removeCustomProject,
+    updateCustomProject,
     exportProgress,
     importProgress,
     resetProgress,
